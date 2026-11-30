@@ -54,6 +54,8 @@ export type Project = {
   siteUrl?: string;
   links?: { label: string; href: string }[];
   featured?: boolean;
+  /** Big result numbers shown at the top of the project page, e.g. { value: "600+", label: "LinkedIn followers" } */
+  stats?: { value: string; label: string }[];
   blocks: Block[];
 };
 
@@ -358,6 +360,7 @@ export const PROJECTS: Project[] = [
     ink: "#ecedd8",
     cover: { asset: "s24-grid" },
     featured: true,
+    stats: [{ value: "15+", label: "client projects designed at Jabrni" }],
     blocks: [
       {
         type: "text",
@@ -439,6 +442,7 @@ export const PROJECTS: Project[] = [
     ink: "#ecedd8",
     cover: { asset: "s23-main" },
     featured: true,
+    stats: [{ value: "5", label: "repeat projects for Cemex" }],
     blocks: [
       {
         type: "compare",
@@ -550,6 +554,7 @@ export const PROJECTS: Project[] = [
     cover: { asset: "s29-main" },
     links: [{ label: "instagram.com/amanahomes_realestate", href: "https://www.instagram.com/amanahomes_realestate/" }],
     featured: true,
+    stats: [{ value: "600+", label: "LinkedIn followers, grown from 0" }, { value: "10+", label: "bilingual campaigns" }],
     blocks: [
       {
         type: "text",
@@ -675,6 +680,7 @@ export const PROJECTS: Project[] = [
     ink: "#1e1e1e",
     cover: { asset: "s13-grid" },
     links: [{ label: "instagram.com/gamingclubuowd", href: "https://www.instagram.com/gamingclubuowd/" }],
+    stats: [{ value: "20+", label: "university events branded" }],
     blocks: [
       {
         type: "text",

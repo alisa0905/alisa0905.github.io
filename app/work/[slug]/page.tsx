@@ -105,6 +105,18 @@ export default async function CaseStudy({ params }: Params) {
             )}
           </dl>
 
+          {project.stats && (
+            <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-6">
+              {project.stats.map((n, i) => (
+                <div key={n.label} className="rv-text" style={{ "--d": 560 + i * 100 } as React.CSSProperties}>
+                  <dt className="sr-only">{n.label}</dt>
+                  <dd className="font-display text-[clamp(2.8rem,6vw,5rem)] font-black leading-none">{n.value}</dd>
+                  <dd className="mt-1 text-[15px] font-semibold opacity-90">{n.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
           {project.links && (
             <div className="rv-text mt-8 flex flex-wrap gap-3" style={{ "--d": 600 } as React.CSSProperties}>
               {project.links.map((l) => (

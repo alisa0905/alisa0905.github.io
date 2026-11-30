@@ -31,13 +31,6 @@ const ROLES = [
   { role: "Designer", org: "UOWD Gaming Club", when: "Jan 2024 – Jan 2025", logo: "/logos/gaming.webp" },
 ];
 
-const NUMBERS = [
-  { value: "15+", label: "client projects" },
-  { value: "5", label: "repeat projects for Cemex" },
-  { value: "600+", label: "LinkedIn followers grown from 0 for Amana Homes" },
-  { value: "20+", label: "university events branded" },
-];
-
 const PUBLICATIONS = [
   { name: "Quotify", note: "IEEE · co-author", href: "https://doi.org/10.1109/SRC70627.2026.11550518" },
   { name: "Mobile Spiralometry Application for Parkinson's Symptom Tracking", note: "ISDIA 2026", href: undefined },
@@ -101,19 +94,6 @@ export default function Home() {
       </Reveal>
 
       <Marquee items={SKILLS} bg="#1e1e1e" ink="#ecedd8" />
-
-      {/* ----------------------------- Numbers ----------------------------- */}
-      <Reveal as="section" className="mx-auto max-w-7xl px-5 pt-20 sm:px-8 lg:pt-28" threshold={0.2}>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-          {NUMBERS.map((n, i) => (
-            <div key={n.label} className="rv-text border-t-2 border-ink pt-4" style={{ "--d": i * 120 } as React.CSSProperties}>
-              <dt className="sr-only">{n.label}</dt>
-              <dd className="font-display text-[clamp(2.8rem,6vw,5rem)] font-black leading-none">{n.value}</dd>
-              <dd className="mt-2 text-[15px] font-medium text-ink/60">{n.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
 
       {/* -------------------------- Selected work -------------------------- */}
       <Reveal className="mx-auto max-w-7xl px-5 pb-24 pt-20 sm:px-8 lg:pb-32 lg:pt-28" threshold={0.05}>
