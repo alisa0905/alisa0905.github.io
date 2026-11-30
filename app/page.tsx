@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Art } from "@/components/Art";
 import { BouncingFlowers } from "@/components/BouncingFlowers";
 import { Flower } from "@/components/Flower";
+import { Services } from "@/components/Services";
 import { Marquee } from "@/components/Marquee";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProximityHeadline } from "@/components/ProximityHeadline";
@@ -123,6 +124,14 @@ export default function Home() {
               </div>
             );
           })}
+        </div>
+      </Reveal>
+
+      {/* ---------------------------- What I do ---------------------------- */}
+      <Reveal as="section" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:pb-32" threshold={0.1}>
+        <h2 className="rv-text font-display text-[clamp(3rem,7vw,6rem)] font-black leading-[0.9]">What I do</h2>
+        <div className="rv-text" style={{ "--d": 150 } as React.CSSProperties}>
+          <Services />
         </div>
       </Reveal>
 
