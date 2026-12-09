@@ -905,6 +905,81 @@ export const ASSETS = {
   "w": 2400,
   "h": 1350
  },
+ "major-1": {
+  "src": "/work/major-1.webp",
+  "w": 1080,
+  "h": 1350
+ },
+ "major-2": {
+  "src": "/work/major-2.webp",
+  "w": 1080,
+  "h": 1350
+ },
+ "major-3": {
+  "src": "/work/major-3.webp",
+  "w": 1080,
+  "h": 1350
+ },
+ "major-4": {
+  "src": "/work/major-4.webp",
+  "w": 1501,
+  "h": 1428
+ },
+ "major-5": {
+  "src": "/work/major-5.webp",
+  "w": 1501,
+  "h": 1428
+ },
+ "major-6": {
+  "src": "/work/major-6.webp",
+  "w": 1049,
+  "h": 586
+ },
+ "major-7": {
+  "src": "/work/major-7.webp",
+  "w": 1049,
+  "h": 586
+ },
+ "major-8": {
+  "src": "/work/major-8.webp",
+  "w": 1091,
+  "h": 1091
+ },
+ "major-9": {
+  "src": "/work/major-9.webp",
+  "w": 1091,
+  "h": 1091
+ },
+ "major-10": {
+  "src": "/work/major-10.webp",
+  "w": 1091,
+  "h": 1091
+ },
+ "major-11": {
+  "src": "/work/major-11.webp",
+  "w": 1091,
+  "h": 1091
+ },
+ "major-12": {
+  "src": "/work/major-12.webp",
+  "w": 1091,
+  "h": 1091
+ },
+ "major-13": {
+  "src": "/work/major-13.webp",
+  "w": 1091,
+  "h": 1091
+ },
+ "major-14": {
+  "src": "/work/major-14.webp",
+  "w": 1501,
+  "h": 1428
+ },
+ "major-cover": {
+  "src": "/work/major-cover.webp",
+  "w": 1501,
+  "h": 844
+ },
  "golf-home": {
   "src": "/work/golf-home.webp",
   "w": 1440,
