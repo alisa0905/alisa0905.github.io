@@ -53,6 +53,13 @@
   }
 }
 
+/* Titles use Londrina Solid Regular instead of Black, for a lighter look.
+   Outside any layer, so it wins over the font-black class on each title.
+   To go back to the heavy titles, delete this rule. */
+.font-display {
+  font-weight: 400;
+}
+
 ::selection {
   background: var(--pink);
   color: var(--cream);
