@@ -50,7 +50,7 @@ export function ProjectCard({ project, size = "md", sizes = "(min-width: 1024px)
 
       <div className="mt-4 flex items-start justify-between gap-4 px-1">
         <div>
-          <h3 className="font-display text-3xl leading-none text-ink transition-colors sm:text-4xl">
+          <h3 className="font-display font-light text-3xl leading-none text-ink transition-colors sm:text-4xl">
             <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_3px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_3px]">
               {project.title}
             </span>

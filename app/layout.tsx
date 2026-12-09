@@ -19,7 +19,7 @@ const figtree = Figtree({
 
 const londrina = Londrina_Solid({
   subsets: ["latin"],
-  weight: ["400", "900"],
+  weight: ["300", "400", "900"],
   variable: "--font-londrina",
   display: "swap",
 });

@@ -59,6 +59,10 @@
 .font-display {
   font-weight: 400;
 }
+/* Project titles under the cards use the Light weight */
+.font-display.font-light {
+  font-weight: 300;
+}
 
 ::selection {
   background: var(--pink);
