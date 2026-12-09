@@ -967,8 +967,8 @@ export const ASSETS = {
  },
  "major-deck-1": {
   "src": "/work/major-deck-1.webp",
-  "w": 1920,
-  "h": 1080
+  "w": 1508,
+  "h": 848
  },
  "major-deck-2": {
   "src": "/work/major-deck-2.webp",
@@ -977,13 +977,18 @@ export const ASSETS = {
  },
  "major-deck-3": {
   "src": "/work/major-deck-3.webp",
-  "w": 1920,
-  "h": 1080
+  "w": 1506,
+  "h": 846
  },
  "major-deck-4": {
   "src": "/work/major-deck-4.webp",
   "w": 1920,
   "h": 1080
+ },
+ "major-hero": {
+  "src": "/work/major-hero.webp",
+  "w": 2400,
+  "h": 1350
  },
  "golf-home": {
   "src": "/work/golf-home.webp",
