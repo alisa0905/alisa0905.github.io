@@ -173,7 +173,7 @@ export default async function CaseStudy({ params }: Params) {
             className="relative aspect-[4/3] overflow-hidden rounded-[24px] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-2 group-hover:scale-[1.03]"
             style={{ backgroundColor: next.cover.bg ?? "rgb(0 0 0 / 0.1)" }}
           >
-            <CoverImage project={next} sizes="(min-width: 768px) 45vw, 100vw" />
+            <CoverImage project={next} card sizes="(min-width: 768px) 45vw, 100vw" />
           </div>
         </div>
       </Link>

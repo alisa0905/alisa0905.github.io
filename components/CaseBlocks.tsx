@@ -130,8 +130,8 @@ export function CaseBlocks({ project }: { project: Project }) {
 }
 
 /** Cover image used by cards and the next-project teaser. */
-export function CoverImage({ project, sizes }: { project: Project; sizes: string }) {
-  const a = ASSETS[project.cover.asset];
+export function CoverImage({ project, sizes, card }: { project: Project; sizes: string; card?: boolean }) {
+  const a = ASSETS[(card && project.cover.card) || project.cover.asset];
   return (
     <Image
       src={a.src}

@@ -990,6 +990,111 @@ export const ASSETS = {
   "w": 2400,
   "h": 1350
  },
+ "cover-good-buggies": {
+  "src": "/work/cover-good-buggies.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-good-buggies-card": {
+  "src": "/work/cover-good-buggies-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-furchild-assessment": {
+  "src": "/work/cover-furchild-assessment.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-furchild-assessment-card": {
+  "src": "/work/cover-furchild-assessment-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-nexus-solutions-assessment": {
+  "src": "/work/cover-nexus-solutions-assessment.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-nexus-solutions-assessment-card": {
+  "src": "/work/cover-nexus-solutions-assessment-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-theorem-partners": {
+  "src": "/work/cover-theorem-partners.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-theorem-partners-card": {
+  "src": "/work/cover-theorem-partners-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-marco-oro": {
+  "src": "/work/cover-marco-oro.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-marco-oro-card": {
+  "src": "/work/cover-marco-oro-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-cemex": {
+  "src": "/work/cover-cemex.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-cemex-card": {
+  "src": "/work/cover-cemex-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-ai-concept-renders": {
+  "src": "/work/cover-ai-concept-renders.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-ai-concept-renders-card": {
+  "src": "/work/cover-ai-concept-renders-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-tremo": {
+  "src": "/work/cover-tremo.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-tremo-card": {
+  "src": "/work/cover-tremo-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-interiorly-vr": {
+  "src": "/work/cover-interiorly-vr.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-interiorly-vr-card": {
+  "src": "/work/cover-interiorly-vr-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-uowd-clubs": {
+  "src": "/work/cover-uowd-clubs.webp",
+  "w": 2400,
+  "h": 1350
+ },
+ "cover-uowd-clubs-card": {
+  "src": "/work/cover-uowd-clubs-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "cover-major-developments-card": {
+  "src": "/work/cover-major-developments-card.webp",
+  "w": 1600,
+  "h": 1200
+ },
  "golf-home": {
   "src": "/work/golf-home.webp",
   "w": 1440,

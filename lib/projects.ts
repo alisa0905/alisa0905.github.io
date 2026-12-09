@@ -49,7 +49,8 @@ export type Project = {
   /** Text colour on top of `color` */
   ink: string;
   /** Card + case study cover image */
-  cover: { asset: AssetName; fit?: "cover" | "contain"; bg?: string };
+  /** `card` is an optional 4:3 version used on project cards, so a wide collage isn't cropped there. */
+  cover: { asset: AssetName; card?: AssetName; fit?: "cover" | "contain"; bg?: string };
   /** Live site address (shown as a link when set) */
   siteUrl?: string;
   links?: { label: string; href: string }[];
@@ -74,7 +75,7 @@ export const PROJECTS: Project[] = [
     stack: ["Claude Code", "Supabase", "Cloudflare Pages"],
     color: "#1f4d2b",
     ink: "#ffffff",
-    cover: { asset: "golf-home" },
+    cover: { asset: "cover-good-buggies", card: "cover-good-buggies-card" },
     links: [{ label: "Visit the site", href: "https://alexey-golf-carts.pages.dev/" }],
     blocks: [
       {
@@ -99,7 +100,7 @@ export const PROJECTS: Project[] = [
     tools: ["figma", "photoshop", "illustrator", "claude", "gemini"],
     color: "#39674d",
     ink: "#fff5e9",
-    cover: { asset: "furchild-2" },
+    cover: { asset: "cover-furchild-assessment", card: "cover-furchild-assessment-card" },
     blocks: [
       { type: "image", asset: "furchild-1", alt: "Graphic Designer test assignment, cover", span: "full" },
       { type: "image", asset: "furchild-2", alt: "Task 1: one ad idea in four versions, for the feed and Stories", span: "full" },
@@ -122,7 +123,7 @@ export const PROJECTS: Project[] = [
     tools: ["figma", "claude"],
     color: "#f4bc43",
     ink: "#000000",
-    cover: { asset: "nexus-4" },
+    cover: { asset: "cover-nexus-solutions-assessment", card: "cover-nexus-solutions-assessment-card" },
     blocks: [
       { type: "image", asset: "nexus-1", alt: "Brand Designer Assessment, cover", span: "full" },
       { type: "image", asset: "nexus-2", alt: "Name and slogan: mullion, the team behind your team", span: "full" },
@@ -145,7 +146,7 @@ export const PROJECTS: Project[] = [
     tools: ["figma", "gemini", "claude"],
     color: "#cfe4f4",
     ink: "#0e2c4a",
-    cover: { asset: "major-hero" },
+    cover: { asset: "major-hero", card: "cover-major-developments-card" },
     blocks: [
       {
         type: "text",
@@ -314,7 +315,7 @@ export const PROJECTS: Project[] = [
     tools: ["figma", "illustrator"],
     color: "#08322b",
     ink: "#c4b29e",
-    cover: { asset: "s02-logo", fit: "contain", bg: "#08322b" },
+    cover: { asset: "cover-theorem-partners", card: "cover-theorem-partners-card" },
     featured: true,
     blocks: [
       {
@@ -348,7 +349,7 @@ export const PROJECTS: Project[] = [
     tools: ["illustrator"],
     color: "#f9f3e7",
     ink: "#1e1e1e",
-    cover: { asset: "s07-cards", fit: "contain", bg: "#e8dcc4" },
+    cover: { asset: "cover-marco-oro", card: "cover-marco-oro-card" },
     blocks: [
       {
         type: "text",
@@ -507,7 +508,7 @@ export const PROJECTS: Project[] = [
     tools: ["figma", "illustrator"],
     color: "#0000b3",
     ink: "#ecedd8",
-    cover: { asset: "s23-main" },
+    cover: { asset: "cover-cemex", card: "cover-cemex-card" },
     featured: true,
     stats: [{ value: "5", label: "repeat projects for Cemex" }],
     blocks: [
@@ -598,7 +599,7 @@ export const PROJECTS: Project[] = [
     tools: ["photoshop", "gemini"],
     color: "#c7a78c",
     ink: "#1e1e1e",
-    cover: { asset: "s27-new" },
+    cover: { asset: "cover-ai-concept-renders", card: "cover-ai-concept-renders-card" },
     blocks: [
       {
         type: "compare",
@@ -701,7 +702,7 @@ export const PROJECTS: Project[] = [
     tools: ["figma"],
     color: "#20837c",
     ink: "#ffffff",
-    cover: { asset: "s34-app" },
+    cover: { asset: "cover-tremo", card: "cover-tremo-card" },
     blocks: [
       {
         type: "text",
@@ -725,7 +726,7 @@ export const PROJECTS: Project[] = [
     tools: ["figma"],
     color: "#deba38",
     ink: "#1e1e1e",
-    cover: { asset: "s30-b" },
+    cover: { asset: "cover-interiorly-vr", card: "cover-interiorly-vr-card" },
     links: [{ label: "FigJam board", href: "https://www.figma.com/board/zYPDKy1Hj6fSRqhZvLXwuX/388-Project?node-id=0-1&t=lZCwJQ9BnPQPcNei-1" }],
     blocks: [
       { type: "image", asset: "s30-a", alt: "Sketches and user flow", span: "full" },
@@ -745,7 +746,7 @@ export const PROJECTS: Project[] = [
     tools: ["canva"],
     color: "#deba38",
     ink: "#1e1e1e",
-    cover: { asset: "s13-grid" },
+    cover: { asset: "cover-uowd-clubs", card: "cover-uowd-clubs-card" },
     links: [{ label: "instagram.com/gamingclubuowd", href: "https://www.instagram.com/gamingclubuowd/" }],
     stats: [{ value: "20+", label: "university events branded" }],
     blocks: [

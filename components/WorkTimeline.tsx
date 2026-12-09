@@ -27,7 +27,7 @@ export function WorkTimeline({ projects }: { projects: Project[] }) {
             {sorted
               .filter((p) => firstYear(p) === year)
               .map((p, i) => {
-                const cover = ASSETS[p.cover.asset];
+                const cover = ASSETS[p.cover.card ?? p.cover.asset];
                 return (
                   <motion.li
                     key={p.slug}
