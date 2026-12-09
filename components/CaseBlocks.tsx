@@ -81,31 +81,6 @@ export function CaseBlocks({ project }: { project: Project }) {
               </Reveal>
             );
 
-          case "facts":
-            return (
-              <Reveal key={gi} as="section" className="grid gap-8 border-t-2 border-ink pt-10 lg:grid-cols-12" threshold={0.1}>
-                <div className="lg:col-span-4">
-                  <h2 className="rv-text font-display text-[clamp(2rem,4vw,3rem)] font-black leading-none">{g.title}</h2>
-                  {g.intro && <p className="rv-text mt-4 max-w-sm font-author text-lg leading-relaxed text-ink/80" style={{ "--d": 100 } as React.CSSProperties}>{g.intro}</p>}
-                </div>
-                <div className="lg:col-span-8">
-                  <dl className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
-                    {g.items.map((f, i) => (
-                      <div key={f.label} className="rv-text border-l-2 border-ink/15 pl-5" style={{ "--d": 150 + i * 70 } as React.CSSProperties}>
-                        <dt className="sr-only">{f.label}</dt>
-                        <dd className="font-display text-[clamp(2.2rem,4.5vw,3.4rem)] font-black leading-none">
-                          {f.value}
-                          {f.compare && <span className="ml-3 align-middle text-lg font-semibold text-ink/65">vs {f.compare}</span>}
-                        </dd>
-                        <dd className="mt-2 text-[15px] font-semibold leading-snug text-ink/80">{f.label}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  {g.note && <p className="mt-10 text-sm text-ink/70">{g.note}</p>}
-                </div>
-              </Reveal>
-            );
-
           case "compare":
             return (
               <div key={gi} className="grid gap-10 lg:grid-cols-2 lg:gap-8">

@@ -20,8 +20,6 @@ export const CATEGORIES: { name: Category; color: string; dates: string }[] = [
 
 export type Block =
   | { type: "text"; title?: string; body: string[] }
-  /** Key numbers written out as text, e.g. research or results. `compare` is an optional second value to set against. */
-  | { type: "facts"; title: string; intro?: string; items: { value: string; label: string; compare?: string }[]; note?: string }
   | { type: "image"; asset: AssetName; alt: string; span?: "full" | "half" | "third" | "twoThirds"; bg?: string; pad?: boolean }
   | { type: "compare"; before: { asset: AssetName; alt: string; text?: string }; after: { asset: AssetName; alt: string; text?: string } }
   /** A grid of small vector elements on coloured tiles */
@@ -136,95 +134,67 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "major-developments",
-    title: "Ice Beach",
-    type: "Design test · Social, deck, gifts",
-    client: "Major Developments · Design test",
+    title: "Major Developments Design Task",
+    type: "Design task · Interview",
+    client: "Major Developments · Interview design task",
     category: "Design Tests",
     year: "2026",
     when: "Nov 2026",
     start: "2026-11",
-    role: ["Social media", "Investor deck", "Gift packaging"],
+    role: ["Social media", "Presentation design", "Gift concepts"],
     tools: ["figma", "gemini", "claude"],
     color: "#cfe4f4",
     ink: "#0e2c4a",
-    cover: { asset: "major-cover" },
+    cover: { asset: "major-1", fit: "contain", bg: "#dbe9f6" },
     blocks: [
       {
         type: "text",
         body: [
-          "A design test for Major Developments, a property developer in the UAE. The project was Ice Beach, which they sell as the first ice-inspired beachfront project.",
-          "I made three things: launch posts for Instagram, an investor deck on why to buy in the UAE, and branded gift candles.",
+          "A design task Major Developments set me as part of a job interview. It centred on Ice Beach, the project they sell as the first ice-inspired beachfront development in the UAE.",
+          "I made three things: a launch post for Instagram, a redesign of two investor deck slides, and a set of branded gift concepts.",
         ],
-      },
-      { type: "image", asset: "major-1", alt: "Instagram post: First Ice-Inspired Project, from 1.45M AED with 10%+ ROI", span: "third" },
-      { type: "image", asset: "major-2", alt: "Instagram post: Discover Ice Beach, with three interior photos", span: "third" },
-      { type: "image", asset: "major-3", alt: "Instagram post: Discover Ice Beach over a frosted view of the towers", span: "third" },
-      {
-        type: "text",
-        title: "Launch posts",
-        body: [
-          "Everything sits behind frosted glass and ice texture, so the name explains itself before anyone reads a word. The palette stays pale blue and white to feel cool and calm.",
-          "Each post says one thing. The first leads with the price and return (from 1.45M AED, 10%+ ROI). The second shows the homes inside. The third is just the name.",
-        ],
-      },
-      {
-        type: "facts",
-        title: "Why the UAE?",
-        intro: "The deck opened with the big picture for overseas buyers: the UAE sits between Europe, Asia and Africa, and its economy keeps growing.",
-        items: [
-          { value: "66%", label: "of the world's population lives within an eight-hour flight" },
-          { value: "£380B", label: "economy, with real GDP up 6.2% in 2025" },
-          { value: "+6.8%", label: "non-oil growth in 2025, so it isn't only about oil" },
-          { value: "#9", label: "in the world for foreign investment in 2025, a record for the 4th year running" },
-          { value: "291", label: "direct flight destinations from Dubai" },
-          { value: "110", label: "countries connected, with 38 strategic trade partnerships" },
-        ],
-        note: "Sources: FCSC/WAM (May 2026), UAE Foreign Direct Investment Report 2026, Ministry of Investment / UNCTAD, u.ae.",
-      },
-      {
-        type: "facts",
-        title: "RAK vs London",
-        intro: "The deck was written for buyers in the UK, with prices in pounds, so the second slide put Ras Al Khaimah next to London, number for number.",
-        items: [
-          { value: "£291k", compare: "£550k", label: "average property price, RAK vs London" },
-          { value: "+9%", compare: "−3%", label: "price change over 12 months" },
-          { value: "5.3%", compare: "5.1%", label: "gross rental yield" },
-          { value: "86.6", compare: "44.4", label: "safety index 2026" },
-          { value: "2%", compare: "5%+", label: "transfer fee vs UK stamp duty" },
-          { value: "0%", label: "personal income tax, plus 100% foreign freehold in set areas" },
-          { value: "10 yrs", label: "Golden Visa for property over AED 2M, with family sponsorship" },
-          { value: "3.5M", label: "yearly visitors expected by 2030, up from 670k in the first half of 2026" },
-        ],
-        note: "Sources: ValuStrat RAK VPI Q2 2026, ONS / HM Land Registry, Numbeo 2026, RAKTDA H1 2026, Reuters. £1 ≈ AED 4.91.",
       },
       {
         type: "text",
-        title: "Gift candles",
+        title: "The post",
         body: [
-          "The last part was a branded gift. I tried a few directions, all shown as AI mockups.",
-          "The first carries the ice idea straight into an object: a clear, chunky glass candle with the Ice Beach logo in a frosted box.",
+          "The post shown at the top is the one I went with. The building is drawn as a glass sketch with ice blocks in place of balconies, set in pale blue, so the ice idea reads before anyone gets to the words.",
+          "It says one thing only: the first ice-inspired project, from 1.45M AED with 10%+ ROI.",
+        ],
+      },
+      {
+        type: "text",
+        title: "The deck",
+        body: ["Two slides from the UAE Investment Review, before and after."],
+      },
+      {
+        type: "compare",
+        before: { asset: "major-deck-1", alt: "Why UAE? slide before: plain text and figures over a grey map" },
+        after: { asset: "major-deck-2", alt: "Why UAE? slide after: figures in cards, trade numbers added, MAJOR logo and an orange palm illustration" },
+      },
+      {
+        type: "compare",
+        before: { asset: "major-deck-3", alt: "RAK vs London slide before: bar charts in navy and grey with a dark side panel" },
+        after: { asset: "major-deck-4", alt: "RAK vs London slide after: key facts in cards, a photo of Al Marjan, orange bar charts in the Major style" },
+      },
+      {
+        type: "text",
+        title: "AI images",
+        body: [
+          "Every image in this section was generated with Gemini and finished in Figma. Three gift directions: a clear glass Ice Beach candle in a frosted box, a cube candle cut with pebble-like holes in a white MAJOR box, and a calmer cream candle in a box printed with arches.",
+          "How I made them: I drew the cut-out pattern myself first in Figma, a loose grid of rounded, pebble-like cells, and used it as the reference for the cube candle, so the AI followed my pattern instead of inventing one.",
+          "Once a candle looked right, I kept the object the same and only changed the scene and light: morning sun, sunset by the sea, a flat at night. That way each set reads as one product, not a dozen different candles.",
+          "The logos are not AI. I placed the Ice Beach and MAJOR logos onto the renders myself in Figma, so they stay sharp and spelled right, which image tools still get wrong.",
         ],
       },
       { type: "image", asset: "major-4", alt: "Ice Beach candle in clear glass next to its frosted box", span: "third" },
       { type: "image", asset: "major-5", alt: "The Ice Beach candle lit, with the sea behind it", span: "third" },
       { type: "image", asset: "major-14", alt: "Close-up of the Ice Beach logo on the glass", span: "third" },
-      {
-        type: "text",
-        body: [
-          "The second is a cube candle cut with soft, pebble-like holes, so the flame glows through the sides. It comes in a white MAJOR box with a round window that shows a marble texture inside.",
-        ],
-      },
       { type: "image", asset: "major-6", alt: "Cube candle with organic cut-outs on a travertine block", span: "half" },
       { type: "image", asset: "major-7", alt: "The cube candle lit in warm sunlight", span: "half" },
       { type: "image", asset: "major-8", alt: "MAJOR box lifting off the cube candle", span: "third" },
       { type: "image", asset: "major-9", alt: "Close-up of the embossed MAJOR logo and marble window", span: "third" },
       { type: "image", asset: "major-10", alt: "The cube candle lit in a living room at night", span: "third" },
-      {
-        type: "text",
-        body: [
-          "The third is calmer and more classic: a cream candle with a wooden lid, in a box printed inside with arches and palms.",
-        ],
-      },
       { type: "image", asset: "major-11", alt: "Cream MAJOR candle with its open box printed with arches", span: "third" },
       { type: "image", asset: "major-12", alt: "The cream candle lit on a wooden coaster", span: "third" },
       { type: "image", asset: "major-13", alt: "The box opened flat around the candle, with a line pattern inside", span: "third" },

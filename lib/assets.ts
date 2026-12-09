@@ -910,16 +910,6 @@ export const ASSETS = {
   "w": 1080,
   "h": 1350
  },
- "major-2": {
-  "src": "/work/major-2.webp",
-  "w": 1080,
-  "h": 1350
- },
- "major-3": {
-  "src": "/work/major-3.webp",
-  "w": 1080,
-  "h": 1350
- },
  "major-4": {
   "src": "/work/major-4.webp",
   "w": 1501,
@@ -975,10 +965,25 @@ export const ASSETS = {
   "w": 1501,
   "h": 1428
  },
- "major-cover": {
-  "src": "/work/major-cover.webp",
-  "w": 1501,
-  "h": 844
+ "major-deck-1": {
+  "src": "/work/major-deck-1.webp",
+  "w": 1920,
+  "h": 1080
+ },
+ "major-deck-2": {
+  "src": "/work/major-deck-2.webp",
+  "w": 1920,
+  "h": 1080
+ },
+ "major-deck-3": {
+  "src": "/work/major-deck-3.webp",
+  "w": 1920,
+  "h": 1080
+ },
+ "major-deck-4": {
+  "src": "/work/major-deck-4.webp",
+  "w": 1920,
+  "h": 1080
  },
  "golf-home": {
   "src": "/work/golf-home.webp",
