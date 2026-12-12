@@ -291,3 +291,12 @@ a[target="_blank"]::after {
   size: A4;
   margin: 0;
 }
+
+/* Anything below the CV sheet prints white, not cream */
+@media print {
+  html,
+  body,
+  main {
+    background: #fff !important;
+  }
+}

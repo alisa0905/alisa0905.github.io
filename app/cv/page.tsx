@@ -187,7 +187,7 @@ export default function CvPage() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-[28px] w-[29px] items-center justify-center rounded-[5.4px] border border-black"
+                className="flex h-[28px] w-[29px] items-center justify-center rounded-[5.4px] bg-tangerine transition-colors hover:bg-ink [&:hover_img]:invert"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/cv/linkedin.png" alt="" width={15} height={15} className="rounded-[1.3px]" />
@@ -196,7 +196,7 @@ export default function CvPage() {
                 href={CV.portfolio}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-[28px] w-[79px] items-center justify-center rounded-[5.9px] bg-pink text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-cream"
+                className="flex h-[28px] w-[79px] items-center justify-center rounded-[5.9px] bg-tangerine text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-cream"
               >
                 Portfolio
               </a>
@@ -216,15 +216,15 @@ export default function CvPage() {
             <Entries items={CV.experience} />
           </Section>
 
-          <Section label="Education" accent="tangerine">
+          <Section label="Education" accent="sky">
             <EntryMeta entry={CV.education} />
           </Section>
 
-          <Section label="Projects" accent="pink">
+          <Section label="Projects" accent="sky">
             <Entries items={CV.projects} />
           </Section>
 
-          <Section label="Skills & Tools" accent="sun">
+          <Section label="Skills & Tools" accent="sky">
             <div className="flex flex-col gap-6 sm:flex-row sm:gap-[70px] print:hidden">
               <List heading="Skills" items={CV.skills} className="shrink-0 sm:w-[180px]" />
               <List heading="Tools" items={CV.tools} className="flex-1" />
@@ -240,7 +240,7 @@ export default function CvPage() {
             <InlineList items={CV.languages} />
           </Section>
 
-          <Section label="Additional Info" accent="mustard">
+          <Section label="Additional Info" accent="sky">
             <InlineList items={CV.additional} />
           </Section>
         </div>
