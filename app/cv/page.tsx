@@ -48,7 +48,11 @@ function Rich({ text }: { text: string }) {
   });
 }
 
-/** Brand colours from app/globals.css. Each section gets its own; bullets pick it up too. */
+/**
+ * Brand colours from app/globals.css; bullets pick them up too.
+ * One colour per kind of section: sky = work (Experience, Projects), pink = Education,
+ * sun = Skills & Tools, tangerine = personal details (Languages, Additional Info).
+ */
 type Accent = "sky" | "pink" | "sun" | "tangerine" | "mustard";
 const PILL: Record<Accent, string> = {
   sky: "bg-sky",
@@ -187,10 +191,13 @@ export default function CvPage() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-[28px] w-[29px] items-center justify-center rounded-[5.4px] bg-tangerine transition-colors hover:bg-ink [&:hover_img]:invert"
+                className="flex h-[28px] w-[29px] items-center justify-center rounded-[5.4px] bg-tangerine text-ink transition-colors hover:bg-ink hover:text-cream"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/cv/linkedin.png" alt="" width={15} height={15} className="rounded-[1.3px]" />
+                <svg viewBox="0 0 24 24" width={14} height={14} fill="currentColor" aria-hidden>
+                  <circle cx="3.6" cy="3.6" r="2.5" />
+                  <rect x="1.4" y="8" width="4.4" height="14" />
+                  <path d="M8.6 8h4.2v1.9c.6-1.1 2.1-2.3 4.3-2.3 4.5 0 5.3 2.9 5.3 6.8V22h-4.4v-6.7c0-1.6 0-3.6-2.2-3.6s-2.6 1.7-2.6 3.5V22H8.6z" />
+                </svg>
               </a>
               <a
                 href={CV.portfolio}
@@ -216,7 +223,7 @@ export default function CvPage() {
             <Entries items={CV.experience} />
           </Section>
 
-          <Section label="Education" accent="sky">
+          <Section label="Education" accent="pink">
             <EntryMeta entry={CV.education} />
           </Section>
 
@@ -224,7 +231,7 @@ export default function CvPage() {
             <Entries items={CV.projects} />
           </Section>
 
-          <Section label="Skills & Tools" accent="sky">
+          <Section label="Skills & Tools" accent="sun">
             <div className="flex flex-col gap-6 sm:flex-row sm:gap-[70px] print:hidden">
               <List heading="Skills" items={CV.skills} className="shrink-0 sm:w-[180px]" />
               <List heading="Tools" items={CV.tools} className="flex-1" />
@@ -236,11 +243,11 @@ export default function CvPage() {
             </div>
           </Section>
 
-          <Section label="Languages" accent="sky">
+          <Section label="Languages" accent="tangerine">
             <InlineList items={CV.languages} />
           </Section>
 
-          <Section label="Additional Info" accent="sky">
+          <Section label="Additional Info" accent="tangerine">
             <InlineList items={CV.additional} />
           </Section>
         </div>
