@@ -86,6 +86,8 @@ function EntryMeta({ entry }: { entry: Omit<CvEntry, "bullets"> }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/cv/external.svg" alt="" width={9} height={9} className="size-[13.5px] shrink-0 print:hidden" />
         </h3>
+        {/* A visible bar in the PDF so hiring software splits company from role ("Jabrni | Product Designer"). */}
+        <span className="hidden print:inline print:text-[9.5pt] print:leading-[15pt]">|</span>
         <p className="text-[13.5px] leading-[22.5px] print:text-[9.5pt] print:leading-[15pt]">{entry.subtitle}</p>
       </div>
       <p className="text-[10.5px] leading-[16.5px] print:text-[7pt] print:leading-[11pt]">
@@ -164,14 +166,6 @@ export default function CvPage() {
       <article
         className={`${grotesk.className} relative mx-auto max-w-[893px] overflow-hidden rounded-2xl bg-[#fbfbfb] [print-color-adjust:exact] px-5 py-12 text-black shadow-[0_20px_60px_-30px_rgb(0_0_0/0.35)] sm:px-[75px] sm:py-[90px] print:max-w-none print:rounded-none print:bg-white print:px-[50pt] print:pb-0 print:pt-[62pt] print:shadow-none`}
       >
-        {/* Brand colour stripe across the top */}
-        <div className="absolute inset-x-0 top-0 flex h-[10px] print:h-[6pt]" aria-hidden>
-          <span className="flex-1 bg-sky" />
-          <span className="flex-1 bg-pink" />
-          <span className="flex-1 bg-sun" />
-          <span className="flex-1 bg-tangerine" />
-          <span className="flex-1 bg-green" />
-        </div>
         <Flower color="#7cb9e4" className="pointer-events-none absolute -bottom-20 -right-20 w-64 opacity-60 print:hidden" />
 
         {/* ---------------------------- Header ---------------------------- */}
