@@ -69,8 +69,13 @@ export const DEV = {
     },
   ] satisfies DevBuild[],
 
-  /** "More of my work": these case studies, in this order (slugs from lib/projects.ts). */
-  more: ["shams-tv", "jabrni-brand-identity", "sidani-art", "cemex", "sandspire-website", "la-torta"],
+  /** "Other web projects": these case studies, in this order (slugs from lib/projects.ts), each with one short line. */
+  more: [
+    { slug: "shams-tv", line: "Website redesign for an Arabic news channel." },
+    { slug: "sidani-art", line: "Portfolio site concept for a multimedia artist." },
+    { slug: "sandspire-website", line: "Website for a creative agency." },
+    { slug: "la-torta", line: "Website for a cake studio." },
+  ],
 
   /** Tagline marquee under the opening. */
   marquee: ["Web apps", "Claude agents", "Storefronts", "Automations", "Brand identity", "Next.js", "Astro", "Supabase", "Live on its own domain"],

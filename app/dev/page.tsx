@@ -181,18 +181,9 @@ export default function DevPage() {
         </div>
       </section>
 
-      {/* ---------------------------- More of my work ---------------------------- */}
+      {/* -------------------------- Other web projects -------------------------- */}
       <section className="mx-auto max-w-6xl px-5 pb-28 pt-8 sm:px-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-cream/50">More of my work</p>
-            <Title className="mt-3">From my time at Jabrni</Title>
-          </div>
-          <Link href="/work" className="rounded-full border border-cream/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-cream">
-            All projects <Arrow />
-          </Link>
-        </div>
-        <ProjectShowcase slugs={DEV.more} />
+        <ProjectShowcase items={DEV.more} />
       </section>
 
       {/* ------------------------------- Papers ------------------------------- */}
