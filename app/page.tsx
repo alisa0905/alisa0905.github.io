@@ -13,8 +13,10 @@ import { ToolLevel } from "@/components/ToolLevel";
 import { ASSETS } from "@/lib/assets";
 import { BOOKING_URL, getProject } from "@/lib/projects";
 
+/** Selected work on the home page. The first two are the projects with client testimonials. */
 const FEATURED_ORDER = [
-  { slug: "cloud-castle", span: "lg:col-span-12", size: "xl" },
+  { slug: "cloud-castle", span: "lg:col-span-6", size: "lg" },
+  { slug: "good-buggies", span: "lg:col-span-6", size: "lg" },
   { slug: "jabrni-brand-identity", span: "lg:col-span-7", size: "lg" },
   { slug: "b1-properties-social-system", span: "lg:col-span-5", size: "md" },
   { slug: "theorem-partners", span: "lg:col-span-5", size: "md" },
@@ -114,12 +116,12 @@ export default function Home() {
             const p = getProject(slug);
             if (!p) return null;
             return (
-              <div key={slug} className={`rv ${span} ${i === 0 ? "sm:col-span-2" : ""}`} style={{ "--d": (i % 3) * 120 } as React.CSSProperties}>
+              <div key={slug} className={`rv ${span}`} style={{ "--d": (i % 3) * 120 } as React.CSSProperties}>
                 <ProjectCard
                   project={p}
                   size={size}
-                  priority={i === 0}
-                  sizes={size === "xl" ? "(min-width: 1280px) 1216px, 100vw" : size === "lg" ? "(min-width: 1024px) 58vw, 100vw" : undefined}
+                  priority={i < 2}
+                  sizes={size === "lg" ? "(min-width: 1024px) 58vw, 100vw" : undefined}
                 />
               </div>
             );
