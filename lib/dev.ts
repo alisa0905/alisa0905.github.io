@@ -18,6 +18,8 @@ export type DevBuild = {
   /** A short quote from the client, shown under the write-up. */
   quote?: { text: string; by: string };
   accent: string;
+  /** Background of this build's band: a deep shade of the project colour. */
+  tint: string;
 };
 
 export const DEV = {
@@ -42,6 +44,7 @@ export const DEV = {
       video: "/dev/good-buggies.mp4",
       image: { asset: "cover-good-buggies", alt: "Good Buggies catalogue site on desktop and phone" },
       accent: "#7fbf6a",
+      tint: "#15261a",
     },
     {
       name: "Cloud Castle",
@@ -53,6 +56,7 @@ export const DEV = {
       video: "/dev/cloud-castle.mp4",
       image: { asset: "cc-mock-devices", alt: "Cloud Castle storefront on laptop and phone" },
       accent: "#b49cf2",
+      tint: "#211838",
     },
     {
       name: "Quotify",
@@ -66,6 +70,7 @@ export const DEV = {
       video: "/dev/quotify.mp4",
       image: { asset: "q-mock-devices", alt: "Quotify on laptop and phone" },
       accent: "#7cb9e4",
+      tint: "#0f1d36",
     },
   ] satisfies DevBuild[],
 

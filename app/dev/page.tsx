@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 /** Section titles, in the brand font (Londrina Solid). */
 function Title({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={`font-display text-[clamp(2.5rem,5vw,4rem)] leading-none text-cream ${className}`}>{children}</h2>;
+  return <h2 className={`font-display text-[clamp(2.5rem,5vw,4rem)] leading-none ${className}`}>{children}</h2>;
 }
 
 function Arrow() {
@@ -37,7 +37,8 @@ function Build({ b }: { b: DevBuild }) {
   const asset = b.image ? ASSETS[b.image.asset] : null;
   const poster = b.video ? b.video.replace(/\.mp4$/, ".webp") : asset?.src;
   return (
-    <article className="border-t border-cream/10 py-14 lg:py-20">
+    <article className="py-16 lg:py-24" style={{ background: b.tint }}>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="text-sm font-bold uppercase tracking-[0.14em]" style={{ color: b.accent }}>
@@ -108,6 +109,7 @@ function Build({ b }: { b: DevBuild }) {
           <figcaption className="mt-6 text-base font-semibold text-cream/60">— {b.quote.by}</figcaption>
         </figure>
       )}
+      </div>
     </article>
   );
 }
@@ -159,35 +161,39 @@ export default function DevPage() {
 
       <Marquee items={DEV.marquee} bg="#f3c11b" ink="#111110" />
 
-      {/* -------------------------------- About ------------------------------- */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-24 pt-24 sm:px-8 lg:grid-cols-12 lg:pb-32 lg:pt-32">
-        <div className="lg:col-span-4">
-          <Title>About</Title>
-        </div>
-        <div className="space-y-5 text-xl leading-relaxed text-cream/85 lg:col-span-8">
-          {DEV.about.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+      {/* -------------------------- About (sky blue, like "Who am I?" on the home page) -------------------------- */}
+      <section className="bg-sky text-ink">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:py-32">
+          <div className="lg:col-span-4">
+            <Title>About</Title>
+          </div>
+          <div className="space-y-5 text-xl leading-relaxed text-ink/85 lg:col-span-8">
+            {DEV.about.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ------------------------------- Builds ------------------------------- */}
-      <section id="builds" className="mx-auto max-w-6xl scroll-mt-8 px-5 pb-16 sm:px-8">
-        <Title className="mb-10">Selected builds</Title>
-        <div>
-          {DEV.builds.map((b) => (
-            <Build key={b.name} b={b} />
-          ))}
+      {/* ---------------- Builds: each one gets its own band in a deep shade of its colour ---------------- */}
+      <section id="builds" className="scroll-mt-8">
+        <div className="mx-auto max-w-6xl px-5 pb-12 pt-24 sm:px-8 lg:pt-32">
+          <Title>Selected builds</Title>
         </div>
+        {DEV.builds.map((b) => (
+          <Build key={b.name} b={b} />
+        ))}
       </section>
 
       {/* -------------------------- Other web projects -------------------------- */}
-      <section className="mx-auto max-w-6xl px-5 pb-28 pt-8 sm:px-8">
+      <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
         <ProjectShowcase items={DEV.more} />
       </section>
 
+      {/* --------------- Research and stack on cream; it curves into the green footer --------------- */}
+      <div className="bg-paper text-ink">
       {/* ------------------------------- Papers ------------------------------- */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-24 sm:px-8 lg:grid-cols-12">
+      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-20 pt-24 sm:px-8 lg:grid-cols-12 lg:pt-32">
         <div className="lg:col-span-4">
           <Title>Published research</Title>
         </div>
@@ -195,7 +201,7 @@ export default function DevPage() {
           {DEV.papers.map((p) => {
             const inner = (
               <>
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-sun">{p.venue}</p>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange">{p.venue}</p>
                 <p className="mt-2 text-lg leading-snug">
                   {p.title} {p.href && <Arrow />}
                 </p>
@@ -204,11 +210,11 @@ export default function DevPage() {
             return (
               <li key={p.title}>
                 {p.href ? (
-                  <a href={p.href} target="_blank" rel="noreferrer" className="block rounded-2xl border border-cream/10 p-6 transition-colors hover:border-cream/40">
+                  <a href={p.href} target="_blank" rel="noreferrer" className="block rounded-2xl border-2 border-ink/10 bg-white/60 p-6 transition-colors hover:border-ink/40">
                     {inner}
                   </a>
                 ) : (
-                  <div className="rounded-2xl border border-cream/10 p-6">{inner}</div>
+                  <div className="rounded-2xl border-2 border-ink/10 bg-white/60 p-6">{inner}</div>
                 )}
               </li>
             );
@@ -224,10 +230,10 @@ export default function DevPage() {
         <div className="space-y-6 lg:col-span-8">
           {DEV.stack.map((s) => (
             <div key={s.group} className="grid gap-3 sm:grid-cols-[80px_1fr]">
-              <p className="pt-1 font-display text-xl text-cream/60">{s.group}</p>
+              <p className="pt-1 font-display text-xl text-ink/60">{s.group}</p>
               <ul className="flex flex-wrap gap-2 text-sm font-semibold">
                 {s.items.map((it) => (
-                  <li key={it} className="rounded-full bg-cream/[0.08] px-3 py-1">
+                  <li key={it} className="rounded-full bg-ink/[0.07] px-3 py-1">
                     {it}
                   </li>
                 ))}
@@ -235,16 +241,17 @@ export default function DevPage() {
             </div>
           ))}
           <div className="grid gap-3 sm:grid-cols-[80px_1fr]">
-            <p className="pt-1 font-display text-xl text-cream/60">Design</p>
-            <p className="pt-0.5 text-cream/75">
+            <p className="pt-1 font-display text-xl text-ink/60">Design</p>
+            <p className="pt-0.5 text-ink/75">
               Figma, Photoshop, Illustrator.{" "}
-              <Link href="/" className="font-semibold text-pink underline underline-offset-4 hover:text-cream">
+              <Link href="/" className="font-semibold text-[#c2408a] underline underline-offset-4 hover:text-ink">
                 See my design work
               </Link>
             </p>
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }
