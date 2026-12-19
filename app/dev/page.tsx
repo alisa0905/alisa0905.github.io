@@ -46,6 +46,12 @@ function Build({ b, index }: { b: DevBuild; index: number }) {
             </li>
           ))}
         </ul>
+        {b.quote && (
+          <figure className="mt-7 border-l-2 pl-5" style={{ borderColor: b.accent }}>
+            <blockquote className="text-base italic leading-relaxed text-cream/85">&ldquo;{b.quote.text}&rdquo;</blockquote>
+            <figcaption className={`${mono.className} mt-3 text-xs text-cream/50`}>— {b.quote.by}</figcaption>
+          </figure>
+        )}
         {b.links.length > 0 && (
           <div className="mt-7 flex flex-wrap gap-3">
             {b.links.map((l, i) => (

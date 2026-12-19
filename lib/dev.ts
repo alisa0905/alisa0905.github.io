@@ -12,6 +12,8 @@ export type DevBuild = {
   facts: string[];
   links: { label: string; href: string }[];
   image?: { asset: AssetName; alt: string };
+  /** A short quote from the client, shown under the write-up. */
+  quote?: { text: string; by: string };
   accent: string;
 };
 
@@ -30,7 +32,11 @@ export const DEV = {
       name: "Good Buggies",
       kind: "Catalogue web app",
       body: "A catalogue site for a UAE golf cart business, running on Cloudflare Pages in English, Russian and Arabic with full right-to-left support. Every cart has a WhatsApp link. The owner isn't technical, so I built him an admin page he runs from his phone, and later turned the whole build into a Claude agent skill.",
-      facts: ["3 languages + RTL", "156 automatic checks", "Supabase · Cloudflare"],
+      facts: ["3 languages + RTL", "WhatsApp on every cart", "Supabase · Cloudflare"],
+      quote: {
+        text: "The website is simple to navigate and genuinely useful. I used to spend a lot of time explaining things to my clients; now I just send them the link and everything is clear. I haven't had a single technical issue, and any feedback I give is implemented right away. Great work.",
+        by: "Business owner, Good Buggies",
+      },
       links: [{ label: "Visit the site", href: "https://alexey-golf-carts.pages.dev/" }],
       image: { asset: "cover-good-buggies", alt: "Good Buggies catalogue site on desktop and phone" },
       accent: "#7fbf6a",
