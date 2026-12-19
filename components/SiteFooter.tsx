@@ -2,9 +2,8 @@ import Link from "next/link";
 import { Flower } from "./Flower";
 import { Reveal } from "./Reveal";
 import { StickyReveal } from "./StickyReveal";
-import { TalkArc } from "./TalkArc";
+import { FooterTalk } from "./FooterTalk";
 import { FooterHill } from "./FooterHill";
-import { FooterNote } from "./FooterNote";
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/projects";
 
 /**
@@ -118,8 +117,9 @@ export function SiteFooter() {
               <Bloom key={i} b={b} />
             ))}
 
-            <TalkArc
+            <FooterTalk
               id="talk-arc-wide"
+              wide
               className="absolute left-1/2 top-[calc(var(--u)*21)] w-[min(64rem,calc(var(--u)*85))] -translate-x-1/2"
             />
 
@@ -131,9 +131,9 @@ export function SiteFooter() {
                 {CONTACT_EMAIL}
               </a>
               <p
-                className="mx-auto mt-[calc(var(--u)*1.2)] max-w-[calc(var(--u)*36)] text-balance"
+                className="mt-[calc(var(--u)*1.2)]"
               >
-                <FooterNote />
+                Based in Dubai, UAE
               </p>
             </div>
 
@@ -156,7 +156,7 @@ export function SiteFooter() {
             ))}
 
             <div className="relative px-5 pb-32 pt-24 text-center sm:px-8">
-              <TalkArc id="talk-arc-small" className="mx-auto max-w-xl" />
+              <FooterTalk id="talk-arc-small" className="mx-auto max-w-xl" />
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="mt-12 inline-block break-all text-lg transition-colors hover:text-sun sm:text-xl"
@@ -166,7 +166,7 @@ export function SiteFooter() {
               <p
                 className="mt-2 text-lg sm:text-xl"
               >
-                <FooterNote />
+                Based in Dubai, UAE
               </p>
               <nav
                 aria-label="Footer"

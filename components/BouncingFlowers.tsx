@@ -92,7 +92,7 @@ const PETAL_R =
  * `grow` makes the flower area bigger on computers, measured from the bottom-right corner
  * (1 = the home page; the developer page uses a bigger pink blob, so 1.2).
  */
-export function BouncingFlowers({ className, grow = 1 }: { className?: string; grow?: number }) {
+export function BouncingFlowers({ className, grow = 1, small = 1 }: { className?: string; grow?: number; /** Flower size on phones and tablets (1 = home page) */ small?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Turning on "Stop animations" (or the device setting) restarts them as a still picture
   const calm = useCalm();
@@ -167,7 +167,7 @@ export function BouncingFlowers({ className, grow = 1 }: { className?: string; g
         const x = ((i + 0.5) / 100) * w;
         areaPx += (h - Math.max(0, Math.min(h, lineY(x)))) * (w / 100);
       }
-      const unit = Math.sqrt(areaPx) * area.size;
+      const unit = Math.sqrt(areaPx) * area.size * (area === AREAS.desktop ? 1 : small);
       // As many flowers as fit the space, so small screens get fewer and they
       // don't pile on top of each other
       const room = areaPx * area.fill;
@@ -805,7 +805,7 @@ export function BouncingFlowers({ className, grow = 1 }: { className?: string; g
       window.removeEventListener("scroll", onScroll);
       ro.disconnect();
     };
-  }, [calm, grow]);
+  }, [calm, grow, small]);
 
   return <canvas ref={canvasRef} aria-hidden className={`pointer-events-none ${className ?? ""}`} />;
 }

@@ -123,7 +123,7 @@ export default function DevPage() {
       >
         {/* On computers the pink blob and flower area are 20% bigger than on the home page, to balance the longer headline */}
         <Art name="whoami" hideTitle hideFlowers className="-z-10 origin-bottom-right lg:scale-[1.2]" />
-        <BouncingFlowers className="absolute inset-0 h-full w-full" grow={1.2} />
+        <BouncingFlowers className="absolute inset-0 h-full w-full" grow={1.2} small={0.6} />
 
         {/* Top bar */}
         <header className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
