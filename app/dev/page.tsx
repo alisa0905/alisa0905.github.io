@@ -121,8 +121,8 @@ export default function DevPage() {
         data-hero-ink="light"
         threshold={0}
       >
-        {/* The pink blob and flower area are 20% bigger than on the home page, to balance the longer headline */}
-        <Art name="whoami" hideTitle hideFlowers className="-z-10 origin-bottom-right scale-[1.2]" />
+        {/* On computers the pink blob and flower area are 20% bigger than on the home page, to balance the longer headline */}
+        <Art name="whoami" hideTitle hideFlowers className="-z-10 origin-bottom-right lg:scale-[1.2]" />
         <BouncingFlowers className="absolute inset-0 h-full w-full" grow={1.2} />
 
         {/* Top bar */}
@@ -141,11 +141,10 @@ export default function DevPage() {
           </nav>
         </header>
 
-        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-16 pt-16 sm:px-8 lg:justify-center lg:pb-[12vh] lg:pt-0">
-          <p className="rv-text text-sm font-bold uppercase tracking-[0.16em] text-cream/60">Full-stack developer who designs</p>
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-16 pt-4 sm:px-8 sm:pt-10 lg:justify-center lg:pb-[16vh] lg:pt-0">
           <ProximityHeadline
             lines={DEV.hero}
-            className="mt-5 font-display text-[clamp(3.5rem,19vw,8rem)] leading-[0.86] tracking-[0.03em] sm:text-[clamp(5rem,15vw,9rem)] lg:text-[min(10vw,14svh)]"
+            className="font-display text-[clamp(3.5rem,19vw,8rem)] leading-[0.86] tracking-[0.03em] sm:text-[clamp(5rem,15vw,9rem)] lg:text-[min(10vw,14svh)]"
           />
           <div className="rv-text pointer-events-auto mt-10 flex flex-wrap gap-3" style={{ "--d": 750 } as React.CSSProperties}>
             <a

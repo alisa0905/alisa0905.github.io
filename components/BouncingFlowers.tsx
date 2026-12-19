@@ -89,7 +89,7 @@ const PETAL_R =
  * pile is drawn as a still picture, so nothing keeps running.
  */
 /**
- * `grow` makes the flower area bigger, measured from the bottom-right corner
+ * `grow` makes the flower area bigger on computers, measured from the bottom-right corner
  * (1 = the home page; the developer page uses a bigger pink blob, so 1.2).
  */
 export function BouncingFlowers({ className, grow = 1 }: { className?: string; grow?: number }) {
@@ -151,7 +151,8 @@ export function BouncingFlowers({ className, grow = 1 }: { className?: string; g
     const pickArea = () => {
       const vw = window.innerWidth;
       area = vw >= 1024 ? AREAS.desktop : vw >= 640 ? AREAS.tablet : AREAS.phone;
-      const g = (v: number) => 1 - grow * (1 - v);
+      const k = area === AREAS.desktop ? grow : 1;
+      const g = (v: number) => 1 - k * (1 - v);
       ax = g(area.a[0]) * w;
       ay = g(area.a[1]) * h;
       slope = (g(area.b[1]) * h - ay) / (g(area.b[0]) * w - ax);
