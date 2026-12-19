@@ -70,9 +70,8 @@ export function ProjectShowcase({ items }: { items: { slug: string; line: string
       onMouseMove={(e) => (target.current = toTarget(e))}
       onMouseLeave={() => setActive(null)}
     >
-      <p className="text-sm font-semibold uppercase tracking-[0.12em] text-cream/55">Other web projects</p>
 
-      <ul className="mt-8 border-t border-cream/10 sm:mt-10">
+      <ul className="mt-10 border-t border-cream/10">
         {rows.map(({ p, line }, i) => {
           const a = ASSETS[p.cover.card ?? p.cover.asset];
           const on = lit === i;

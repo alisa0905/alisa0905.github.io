@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Art } from "@/components/Art";
 import { BouncingFlowers } from "@/components/BouncingFlowers";
+import { Flower } from "@/components/Flower";
 import { Marquee } from "@/components/Marquee";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ProximityHeadline } from "@/components/ProximityHeadline";
@@ -24,9 +25,25 @@ export const metadata: Metadata = {
   openGraph: { title: "Alisa Bakhareva · Developer", description: DEV.subline },
 };
 
-/** Section titles, in the brand font (Londrina Solid). */
+/** Flowers along the bottom of About: position across the screen (%), nudge up/down (px), size and turn. */
+const GARLAND = [
+  { x: 3, y: 6, size: "clamp(3rem,7vw,6rem)", color: "#e173ae", turn: 10 },
+  { x: 11, y: -10, size: "clamp(2rem,4vw,3.5rem)", color: "#f3c11b", turn: -20 },
+  { x: 19, y: 10, size: "clamp(2.5rem,5.5vw,5rem)", color: "#3883de", turn: 30 },
+  { x: 28, y: -6, size: "clamp(2rem,3.5vw,3rem)", color: "#ecedd8", turn: 5 },
+  { x: 36, y: 8, size: "clamp(3rem,6.5vw,5.5rem)", color: "#518c2d", turn: -15 },
+  { x: 46, y: -12, size: "clamp(2rem,4vw,3.5rem)", color: "#e77f23", turn: 25 },
+  { x: 55, y: 6, size: "clamp(2.75rem,6vw,5rem)", color: "#b83244", turn: -5 },
+  { x: 64, y: -8, size: "clamp(2rem,3.5vw,3rem)", color: "#f3c11b", turn: 40 },
+  { x: 72, y: 10, size: "clamp(3rem,7vw,6rem)", color: "#e173ae", turn: -25 },
+  { x: 81, y: -10, size: "clamp(2rem,4vw,3.5rem)", color: "#ecedd8", turn: 15 },
+  { x: 89, y: 8, size: "clamp(2.5rem,5.5vw,5rem)", color: "#3883de", turn: -10 },
+  { x: 97, y: -4, size: "clamp(2rem,4vw,3.5rem)", color: "#518c2d", turn: 20 },
+];
+
+/** Section titles, in the brand font (Londrina Solid Light). */
 function Title({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={`font-display text-[clamp(2.5rem,5vw,4rem)] leading-none ${className}`}>{children}</h2>;
+  return <h2 className={`font-display font-light text-[clamp(2.5rem,5vw,4rem)] leading-none ${className}`}>{children}</h2>;
 }
 
 function Arrow() {
@@ -37,14 +54,11 @@ function Build({ b }: { b: DevBuild }) {
   const asset = b.image ? ASSETS[b.image.asset] : null;
   const poster = b.video ? b.video.replace(/\.mp4$/, ".webp") : asset?.src;
   return (
-    <article className="py-16 lg:py-24" style={{ background: b.tint }}>
+    <article className="border-t border-cream/10 py-16 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <p className="text-sm font-bold uppercase tracking-[0.14em]" style={{ color: b.accent }}>
-            {b.kind}
-          </p>
-          <h3 className="mt-3 font-display text-6xl leading-none text-cream sm:text-7xl">{b.name}</h3>
+          <h3 className="font-display text-6xl leading-none text-cream sm:text-7xl">{b.name}</h3>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-cream/70">{b.body}</p>
           <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
             {b.facts.map((f) => (
@@ -162,7 +176,7 @@ export default function DevPage() {
       <Marquee items={DEV.marquee} bg="#f3c11b" ink="#111110" />
 
       {/* -------------------------- About (sky blue, like "Who am I?" on the home page) -------------------------- */}
-      <section className="bg-sky text-ink">
+      <section className="relative z-10 bg-sky text-ink">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:py-32">
           <div className="lg:col-span-4">
             <Title>About</Title>
@@ -173,9 +187,22 @@ export default function DevPage() {
             ))}
           </div>
         </div>
+        {/* A row of flowers along the bottom edge, softening the cut into the dark section */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-0">
+          {GARLAND.map((f, i) => (
+            <Flower
+              key={i}
+              color={f.color}
+              filled
+              reverse={i % 2 === 1}
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${f.x}%`, top: f.y, width: f.size, rotate: `${f.turn}deg` }}
+            />
+          ))}
+        </div>
       </section>
 
-      {/* ---------------- Builds: each one gets its own band in a deep shade of its colour ---------------- */}
+      {/* ------------------------------- Builds ------------------------------- */}
       <section id="builds" className="scroll-mt-8">
         <div className="mx-auto max-w-6xl px-5 pb-12 pt-24 sm:px-8 lg:pt-32">
           <Title>Selected builds</Title>
@@ -187,6 +214,7 @@ export default function DevPage() {
 
       {/* -------------------------- Other web projects -------------------------- */}
       <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+        <Title>Other web projects</Title>
         <ProjectShowcase items={DEV.more} />
       </section>
 
@@ -201,10 +229,10 @@ export default function DevPage() {
           {DEV.papers.map((p) => {
             const inner = (
               <>
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-orange">{p.venue}</p>
-                <p className="mt-2 text-lg leading-snug">
+                <p className="text-lg leading-snug">
                   {p.title} {p.href && <Arrow />}
                 </p>
+                <p className="mt-2 text-base font-semibold text-ink/55">{p.venue}</p>
               </>
             );
             return (
