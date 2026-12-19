@@ -1,4 +1,5 @@
 import type { AssetName } from "@/lib/assets";
+import { GOOD_BUGGIES_QUOTE } from "@/lib/projects";
 
 /**
  * Everything on the developer page (/dev). Edit the text here.
@@ -34,10 +35,7 @@ export const DEV = {
       kind: "Catalogue web app",
       body: "A catalogue site for a UAE golf cart business, running on Cloudflare Pages in English, Russian and Arabic with full right-to-left support. Every cart has a WhatsApp link. The owner isn't technical, so I built him an admin page he runs from his phone, and later turned the whole build into a Claude agent skill.",
       facts: ["3 languages + RTL", "WhatsApp on every cart", "Supabase · Cloudflare"],
-      quote: {
-        text: "The website is simple to navigate and genuinely useful. I used to spend a lot of time explaining things to my clients; now I just send them the link and everything is clear. I haven't had a single technical issue, and any feedback I give is implemented right away. Great work.",
-        by: "Business owner, Good Buggies",
-      },
+      quote: GOOD_BUGGIES_QUOTE,
       links: [{ label: "Visit the site", href: "https://alexey-golf-carts.pages.dev/" }],
       image: { asset: "cover-good-buggies", alt: "Good Buggies catalogue site on desktop and phone" },
       accent: "#7fbf6a",

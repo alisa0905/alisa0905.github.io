@@ -105,6 +105,22 @@ export function CaseBlocks({ project }: { project: Project }) {
               </div>
             );
 
+          case "quote":
+            return (
+              <Reveal key={gi} as="div" className="grid lg:grid-cols-12" threshold={0.15}>
+                <figure
+                  className="rounded-[28px] px-7 py-10 sm:px-12 sm:py-14 lg:col-span-10 lg:col-start-2"
+                  style={{ backgroundColor: project.color, color: project.ink }}
+                >
+                  <span aria-hidden className="block font-display text-7xl leading-[0.6]">&ldquo;</span>
+                  <blockquote className="rv-text mt-4 font-author text-xl leading-relaxed sm:text-2xl">{g.text}</blockquote>
+                  <figcaption className="rv-text mt-6 text-sm font-bold uppercase tracking-wider opacity-75" style={{ "--d": 150 } as React.CSSProperties}>
+                    {g.by}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            );
+
           case "elements":
             return (
               <div key={gi} className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">

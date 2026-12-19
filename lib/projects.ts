@@ -23,7 +23,9 @@ export type Block =
   | { type: "image"; asset: AssetName; alt: string; span?: "full" | "half" | "third" | "twoThirds"; bg?: string; pad?: boolean }
   | { type: "compare"; before: { asset: AssetName; alt: string; text?: string }; after: { asset: AssetName; alt: string; text?: string } }
   /** A grid of small vector elements on coloured tiles */
-  | { type: "elements"; bg: string; items: { asset: AssetName; label: string }[] };
+  | { type: "elements"; bg: string; items: { asset: AssetName; label: string }[] }
+  /** A client quote, on the project colour */
+  | { type: "quote"; text: string; by: string };
 
 export type Project = {
   slug: string;
@@ -60,6 +62,12 @@ export type Project = {
   blocks: Block[];
 };
 
+/** The Good Buggies owner's feedback. Shown on the case study and on the developer page (/dev). */
+export const GOOD_BUGGIES_QUOTE = {
+  text: "The website is simple to navigate and genuinely useful. I used to spend a lot of time explaining things to my clients; now I just send them the link and everything is clear. I haven't had a single technical issue, and any feedback I give is implemented right away. Great work.",
+  by: "Business owner, Good Buggies",
+};
+
 export const PROJECTS: Project[] = [
   {
     slug: "good-buggies",
@@ -85,6 +93,7 @@ export const PROJECTS: Project[] = [
           "Built with Claude Code, with an accessibility button on every page and 156 automatic checks, all on free hosting.",
         ],
       },
+      { type: "quote", ...GOOD_BUGGIES_QUOTE },
     ],
   },
   {
