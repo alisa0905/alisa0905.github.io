@@ -68,6 +68,12 @@ export const GOOD_BUGGIES_QUOTE = {
   by: "Business owner, Good Buggies",
 };
 
+/** Cloud Castle's feedback. Shown on the case study and on the developer page (/dev). */
+export const CLOUD_CASTLE_QUOTE = {
+  text: "Alisa made every change we needed for a smooth handover. We're still using her designs and the website today.",
+  by: "Cloud Castle",
+};
+
 export const PROJECTS: Project[] = [
   {
     slug: "good-buggies",
@@ -234,6 +240,7 @@ export const PROJECTS: Project[] = [
           "Designed in Figma and built as a custom storefront, with Shopify handling products and checkout.",
         ],
       },
+      { type: "quote", ...CLOUD_CASTLE_QUOTE },
       { type: "image", asset: "cc-web-shop", alt: "Shop page", span: "half" },
       { type: "image", asset: "cc-web-product", alt: "Product page", span: "half" },
       { type: "image", asset: "cc-mock-phones", alt: "Homepage, shop and product page on mobile", span: "full" },

@@ -1,5 +1,5 @@
 import type { AssetName } from "@/lib/assets";
-import { GOOD_BUGGIES_QUOTE } from "@/lib/projects";
+import { CLOUD_CASTLE_QUOTE, GOOD_BUGGIES_QUOTE } from "@/lib/projects";
 
 /**
  * Everything on the developer page (/dev). Edit the text here.
@@ -57,6 +57,7 @@ export const DEV = {
       kind: "Custom storefront",
       body: "I rebuilt a fashion brand's stock Shopify template into a custom Astro front end on Shopify, with every page and component made from scratch and accessibility planned from day one.",
       facts: ["Astro + Shopify", "Every page custom", "Live"],
+      quote: CLOUD_CASTLE_QUOTE,
       links: [{ label: "cloudcastle.co", href: "https://cloudcastle.co" }],
       image: { asset: "cc-mock-devices", alt: "Cloud Castle storefront on laptop and phone" },
       accent: "#b49cf2",

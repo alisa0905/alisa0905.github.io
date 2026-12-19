@@ -45,6 +45,7 @@
 - **Ship Studio copy:** the same project also lives in [portfolio](https://github.com/alisa0905/portfolio) for editing in Ship Studio.
 
 ## Recent Changes
+- 2026-12-19: Added Cloud Castle's quote (lightly polished from what they said) to the Cloud Castle project page and the developer page: "Alisa made every change we needed for a smooth handover. We're still using her designs and the website today." Edit it once in `lib/projects.ts` (`CLOUD_CASTLE_QUOTE`).
 - 2026-12-19: The Good Buggies owner's quote now also sits on the Good Buggies project page (`/work/good-buggies`), in a dark green card under the write-up. The quote text lives once in `lib/projects.ts` (`GOOD_BUGGIES_QUOTE`) and both pages use it. Case studies can now have a `quote` block.
 - 2026-12-19: Developer page: brought back Alisa's personality on the dark theme. The top is now the home page's flower opening (pink blob, bouncy flowers you can click and shake) on dark, with the much shorter headline "Smarter workflows, sharper brands." (change it in `lib/dev.ts`, `hero`). The green flower footer is back; the dark page curves into it. The closing line stays, in yellow on dark.
 - 2026-12-19: Developer page: Good Buggies now shows a quote from the business owner (lightly polished from what he said) instead of the "156 automatic checks" fact, which is replaced by "WhatsApp on every cart". Any build can have a quote: add `quote` in `lib/dev.ts`.
