@@ -3,7 +3,7 @@ import { CLOUD_CASTLE_QUOTE, GOOD_BUGGIES_QUOTE } from "@/lib/projects";
 
 /**
  * Everything on the developer page (/dev). Edit the text here.
- * Each build can have a picture (from lib/assets.ts), a few short facts and links.
+ * Each build can have a video or picture, a client quote, a few short facts and links.
  */
 
 export type DevBuild = {
@@ -13,6 +13,8 @@ export type DevBuild = {
   facts: string[];
   links: { label: string; href: string }[];
   image?: { asset: AssetName; alt: string };
+  /** A short screen recording in public/dev/ (plays on a loop; the image shows while it loads). */
+  video?: string;
   /** A short quote from the client, shown under the write-up. */
   quote?: { text: string; by: string };
   accent: string;
@@ -33,34 +35,37 @@ export const DEV = {
     {
       name: "Good Buggies",
       kind: "Catalogue web app",
-      body: "A catalogue site for a UAE golf cart business, running on Cloudflare Pages in English, Russian and Arabic with full right-to-left support. Every cart has a WhatsApp link. The owner isn't technical, so I built him an admin page he runs from his phone, and later turned the whole build into a Claude agent skill.",
+      body: "A three-language catalogue site for a golf cart business, with an admin page the owner runs from his phone.",
       facts: ["3 languages + RTL", "Supabase · Cloudflare"],
       quote: GOOD_BUGGIES_QUOTE,
       links: [{ label: "Visit the site", href: "https://alexey-golf-carts.pages.dev/" }],
+      video: "/dev/good-buggies.mp4",
       image: { asset: "cover-good-buggies", alt: "Good Buggies catalogue site on desktop and phone" },
       accent: "#7fbf6a",
     },
     {
+      name: "Cloud Castle",
+      kind: "Custom storefront",
+      body: "A fashion brand's stock Shopify template, rebuilt as a custom storefront with every page made from scratch.",
+      facts: ["Astro + Shopify", "Live"],
+      quote: CLOUD_CASTLE_QUOTE,
+      links: [{ label: "cloudcastle.co", href: "https://cloudcastle.co" }],
+      video: "/dev/cloud-castle.mp4",
+      image: { asset: "cc-mock-devices", alt: "Cloud Castle storefront on laptop and phone" },
+      accent: "#b49cf2",
+    },
+    {
       name: "Quotify",
       kind: "AI call-to-quote platform",
-      body: "Quotify turns sales calls into quotations. I built the Next.js front end and mapped out the AI pipeline. I also co-authored the IEEE paper on it.",
-      facts: ["Next.js", "Speech-to-text + LLM", "IEEE SRC 2026"],
+      body: "Turns sales calls into quotations. I built the Next.js front end and co-authored the IEEE paper on it.",
+      facts: ["Next.js", "IEEE SRC 2026"],
       links: [
         { label: "quotifyx.app", href: "https://quotifyx.app" },
         { label: "IEEE paper", href: "https://doi.org/10.1109/SRC70627.2026.11550518" },
       ],
+      video: "/dev/quotify.mp4",
       image: { asset: "q-mock-devices", alt: "Quotify on laptop and phone" },
       accent: "#7cb9e4",
-    },
-    {
-      name: "Cloud Castle",
-      kind: "Custom storefront",
-      body: "I rebuilt a fashion brand's stock Shopify template into a custom Astro front end on Shopify, with every page and component made from scratch and accessibility planned from day one.",
-      facts: ["Astro + Shopify", "Every page custom", "Live"],
-      quote: CLOUD_CASTLE_QUOTE,
-      links: [{ label: "cloudcastle.co", href: "https://cloudcastle.co" }],
-      image: { asset: "cc-mock-devices", alt: "Cloud Castle storefront on laptop and phone" },
-      accent: "#b49cf2",
     },
   ] satisfies DevBuild[],
 
@@ -70,24 +75,6 @@ export const DEV = {
   /** Tagline marquee under the opening. */
   marquee: ["Web apps", "Claude agents", "Storefronts", "Automations", "Brand identity", "Next.js", "Astro", "Supabase", "Live on its own domain"],
 
-  automations: [
-    {
-      title: "Morning briefing agent",
-      body: "A scheduled agent researches the news every morning and delivers my briefing as an animated map.",
-    },
-    {
-      title: "Word to PDF pipeline",
-      body: "A Node.js pipeline that converts .docx files into clean, consistent PDFs.",
-    },
-    {
-      title: "Custom Claude skills",
-      body: "Skills for jobs I repeat often, like brand research reports and catalogue websites, so each one starts from what worked last time.",
-    },
-    {
-      title: "Debugging a live site",
-      body: "Fixed a React 19 hydration mismatch and iOS scroll bugs on SIDANI.ART, a Next.js site.",
-    },
-  ],
 
   papers: [
     {

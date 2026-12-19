@@ -69,7 +69,7 @@ export function ProjectShowcase({ slugs }: { slugs: string[] }) {
                 className={`group flex flex-col gap-4 py-6 transition-opacity duration-300 sm:py-8 lg:flex-row lg:items-baseline lg:justify-between ${dim ? "lg:opacity-30" : ""}`}
               >
                 <div className="flex items-baseline gap-4 sm:gap-6">
-                  <span className="font-mono text-sm text-cream/40">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-xl text-cream/40">{String(i + 1).padStart(2, "0")}</span>
                   <span
                     className="font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] text-cream transition-[color,transform] duration-500 ease-out group-hover:translate-x-3"
                     style={active === i ? { color: HOVER[i % HOVER.length] } : undefined}
