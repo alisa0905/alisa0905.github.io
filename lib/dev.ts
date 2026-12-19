@@ -18,7 +18,8 @@ export type DevBuild = {
 };
 
 export const DEV = {
-  hero: "I build AI tools and web apps, from first sketch to live domain.",
+  /** The big headline, one line per item. */
+  hero: ["Smarter workflows,", "sharper brands."],
   subline:
     "I'm Alisa, a Computer Science grad in Dubai. I build web apps, storefronts and Claude-powered automations, and I set them up so non-technical teams can run them on their own.",
 

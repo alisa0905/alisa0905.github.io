@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { JetBrains_Mono } from "next/font/google";
-import { Flower } from "@/components/Flower";
+import { Art } from "@/components/Art";
+import { BouncingFlowers } from "@/components/BouncingFlowers";
+import { ProximityHeadline } from "@/components/ProximityHeadline";
+import { Reveal } from "@/components/Reveal";
 import { ASSETS } from "@/lib/assets";
 import { DEV, type DevBuild } from "@/lib/dev";
-import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/projects";
+import { BOOKING_URL } from "@/lib/projects";
 
 /*
- * The developer landing page (/dev). Its own dark look and top bar; the design
- * site's menu and footer are hidden here (components/SiteChrome.tsx).
+ * The developer landing page (/dev). Dark, with its own top bar (the design site's
+ * menu is hidden here, components/SiteChrome.tsx) but the same flower opening
+ * and green flower footer as the rest of the site.
  * All the text lives in lib/dev.ts.
  */
 
@@ -91,40 +95,55 @@ function Build({ b, index }: { b: DevBuild; index: number }) {
 export default function DevPage() {
   return (
     <div className="min-h-screen bg-night text-cream selection:bg-sun selection:text-night">
-      {/* ------------------------------ Top bar ------------------------------ */}
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
-        <p className="flex items-center gap-2 font-display text-2xl">
-          Alisa Bakhareva
-          <span className={`${mono.className} rounded-md bg-cream/10 px-2 py-0.5 text-xs text-cream/70`}>dev</span>
-        </p>
-        <nav className="flex items-center gap-2 text-sm font-semibold sm:gap-4">
-          <Link href="/" className="hidden px-2 py-2 text-cream/70 transition-colors hover:text-cream sm:block">
-            Design work <Arrow />
-          </Link>
-          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="rounded-full bg-sun px-4 py-2 text-night transition-opacity hover:opacity-85">
-            Book a call
-          </a>
-        </nav>
-      </header>
+      {/* ---------------- Hero: the home page's flower opening, on dark ---------------- */}
+      <Reveal
+        className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-cream lg:h-[100svh] lg:min-h-[640px]"
+        data-hero-ink="light"
+        threshold={0}
+      >
+        <Art name="whoami" hideTitle hideFlowers className="-z-10" />
+        <BouncingFlowers className="absolute inset-0 h-full w-full" />
 
-      {/* -------------------------------- Hero -------------------------------- */}
-      <section className="relative mx-auto max-w-6xl overflow-hidden px-5 pb-20 pt-14 sm:px-8 sm:pt-24 lg:pb-28">
-        <Flower color="#e173ae" className="pointer-events-none absolute -right-20 top-2 w-40 opacity-40 sm:-right-16 sm:top-6 sm:w-80 sm:opacity-80" />
-        <Label>Full-stack developer who designs</Label>
-        <h1 className="relative mt-5 max-w-4xl font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92]">{DEV.hero}</h1>
-        <p className="relative mt-8 max-w-2xl text-lg leading-relaxed text-cream/75">{DEV.subline}</p>
-        <div className="relative mt-10 flex flex-wrap gap-3">
-          <a href="#builds" className="rounded-full bg-cream px-6 py-3 font-semibold text-night transition-opacity hover:opacity-85">
-            See the builds
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="rounded-full border border-cream/25 px-6 py-3 font-semibold transition-colors hover:border-cream">
-            Email me
-          </a>
-          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="rounded-full border border-cream/25 px-6 py-3 font-semibold transition-colors hover:border-cream">
-            LinkedIn <Arrow />
-          </a>
+        {/* Top bar */}
+        <header className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
+          <Link href="/" className="flex items-center gap-2 font-display text-2xl">
+            Alisa Bakhareva
+            <span className={`${mono.className} rounded-md bg-cream/10 px-2 py-0.5 text-xs text-cream/70`}>dev</span>
+          </Link>
+          <nav className="flex items-center gap-2 text-sm font-semibold sm:gap-4">
+            <Link href="/" className="hidden px-2 py-2 text-cream/70 transition-colors hover:text-cream sm:block">
+              Design work <Arrow />
+            </Link>
+            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="rounded-full bg-sun px-4 py-2 text-night transition-opacity hover:opacity-85">
+              Book a call
+            </a>
+          </nav>
+        </header>
+
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-16 pt-16 sm:px-8 lg:justify-center lg:pb-[12vh] lg:pt-0">
+          <p className={`${mono.className} rv-text text-xs uppercase tracking-[0.18em] text-cream/60`}>Full-stack developer who designs</p>
+          <ProximityHeadline
+            lines={DEV.hero}
+            className="mt-5 font-display text-[clamp(2.5rem,10.5vw,6rem)] leading-[0.9] sm:text-[clamp(4.5rem,8.5vw,7.5rem)]"
+          />
+          <div className="rv-text pointer-events-auto mt-10 flex flex-wrap gap-3" style={{ "--d": 750 } as React.CSSProperties}>
+            <a
+              href="#builds"
+              className="group rounded-full bg-cream px-7 py-4 text-lg font-bold text-ink shadow-[0_6px_0_#000] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_0_#000] active:translate-y-1 active:shadow-[0_2px_0_#000]"
+            >
+              See the builds <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border-2 border-cream px-7 py-4 text-lg font-bold transition-all duration-500 ease-out hover:-translate-y-0.5 hover:bg-cream/15"
+            >
+              Let&apos;s talk
+            </a>
+          </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* -------------------------------- About ------------------------------- */}
       <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-20 sm:px-8 lg:grid-cols-12">
@@ -236,27 +255,12 @@ export default function DevPage() {
       </section>
 
       {/* ------------------------------- Closing ------------------------------ */}
-      <section className="bg-sun text-night">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-20 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:py-28">
-          <h2 className="max-w-3xl font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95]">{DEV.closing}</h2>
-          <div className="flex flex-wrap gap-3">
-            <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="rounded-full bg-night px-6 py-3 font-semibold text-cream transition-opacity hover:opacity-85">
-              Book a call
-            </a>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="rounded-full border-2 border-night px-6 py-3 font-semibold transition-colors hover:bg-night hover:text-cream">
-              Email me
-            </a>
-          </div>
+      {/* Last dark section: its colour curves up into the green flower footer (FooterHill). */}
+      <section className="bg-night pb-32">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <h2 className="max-w-3xl font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] text-sun">{DEV.closing}</h2>
         </div>
       </section>
-
-      <footer className={`${mono.className} mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-5 py-8 text-xs text-cream/50 sm:px-8`}>
-        <span>© {new Date().getFullYear()} Alisa Bakhareva · Dubai</span>
-        <span className="flex gap-5">
-          <Link href="/" className="hover:text-cream">alisabakhareva.me</Link>
-          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="hover:text-cream">LinkedIn</a>
-        </span>
-      </footer>
     </div>
   );
 }

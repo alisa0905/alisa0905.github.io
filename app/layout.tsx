@@ -85,9 +85,7 @@ export default function RootLayout({
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <SiteChrome>
-            <SiteFooter />
-          </SiteChrome>
+          <SiteFooter />
         </LightboxProvider>
         <Cursor />
         <A11yButton />
