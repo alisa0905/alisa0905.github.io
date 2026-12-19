@@ -20,7 +20,7 @@ export type DevBuild = {
 
 export const DEV = {
   /** The big headline, one line per item. */
-  hero: ["Smarter workflows,", "sharper brands."],
+  hero: ["Smarter", "workflows,", "sharper", "brands."],
   subline:
     "I'm Alisa, a Computer Science grad in Dubai. I build web apps, storefronts and Claude-powered automations, and I set them up so non-technical teams can run them on their own.",
 
@@ -34,7 +34,7 @@ export const DEV = {
       name: "Good Buggies",
       kind: "Catalogue web app",
       body: "A catalogue site for a UAE golf cart business, running on Cloudflare Pages in English, Russian and Arabic with full right-to-left support. Every cart has a WhatsApp link. The owner isn't technical, so I built him an admin page he runs from his phone, and later turned the whole build into a Claude agent skill.",
-      facts: ["3 languages + RTL", "WhatsApp on every cart", "Supabase · Cloudflare"],
+      facts: ["3 languages + RTL", "Supabase · Cloudflare"],
       quote: GOOD_BUGGIES_QUOTE,
       links: [{ label: "Visit the site", href: "https://alexey-golf-carts.pages.dev/" }],
       image: { asset: "cover-good-buggies", alt: "Good Buggies catalogue site on desktop and phone" },
@@ -62,16 +62,13 @@ export const DEV = {
       image: { asset: "cc-mock-devices", alt: "Cloud Castle storefront on laptop and phone" },
       accent: "#b49cf2",
     },
-    {
-      name: "Tremo",
-      kind: "Research app",
-      body: "A mobile spiralometry app for tracking Parkinson's symptoms, built accessibility-first with voice input and simple controls for people with reduced dexterity.",
-      facts: ["Mobile app", "Accessibility-first", "ISDIA 2026"],
-      links: [],
-      image: { asset: "cover-tremo", alt: "Tremo app screens" },
-      accent: "#5fc2b8",
-    },
   ] satisfies DevBuild[],
+
+  /** "More of my work": these case studies, in this order (slugs from lib/projects.ts). */
+  more: ["shams-tv", "jabrni-brand-identity", "sidani-art", "cemex", "sandspire-website", "la-torta"],
+
+  /** Tagline marquee under the opening. */
+  marquee: ["Web apps", "Claude agents", "Storefronts", "Automations", "Brand identity", "Next.js", "Astro", "Supabase", "Live on its own domain"],
 
   automations: [
     {
@@ -108,12 +105,6 @@ export const DEV = {
     { group: "AI", items: ["Claude", "Claude Code", "Custom agent skills", "Scheduled agents", "LLM APIs", "Whisper"] },
     { group: "Dev", items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Astro", "Node.js", "REST APIs", "Supabase", "Shopify"] },
     { group: "Infra", items: ["Cloudflare Pages", "Deployments", "Custom domains", "DNS"] },
-  ],
-
-  how: [
-    { title: "Design first", body: "I design before I build, so the build has a clear target." },
-    { title: "Claude in the loop", body: "I keep Claude in the loop from planning to code, which lets me ship fast without cutting corners." },
-    { title: "Live, then handed over", body: "Nothing counts as done until it's live, on its own domain, and handed over in a way the owner understands." },
   ],
 
   closing: "If your team does the same task by hand every week, I'd love to hear about it.",

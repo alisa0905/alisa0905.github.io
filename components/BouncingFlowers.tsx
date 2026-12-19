@@ -88,7 +88,11 @@ const PETAL_R =
  * hit. On phones the same physics runs once, instantly, and the settled
  * pile is drawn as a still picture, so nothing keeps running.
  */
-export function BouncingFlowers({ className }: { className?: string }) {
+/**
+ * `grow` makes the flower area bigger, measured from the bottom-right corner
+ * (1 = the home page; the developer page uses a bigger pink blob, so 1.2).
+ */
+export function BouncingFlowers({ className, grow = 1 }: { className?: string; grow?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Turning on "Stop animations" (or the device setting) restarts them as a still picture
   const calm = useCalm();
@@ -147,9 +151,10 @@ export function BouncingFlowers({ className }: { className?: string }) {
     const pickArea = () => {
       const vw = window.innerWidth;
       area = vw >= 1024 ? AREAS.desktop : vw >= 640 ? AREAS.tablet : AREAS.phone;
-      ax = area.a[0] * w;
-      ay = area.a[1] * h;
-      slope = (area.b[1] * h - ay) / (area.b[0] * w - ax);
+      const g = (v: number) => 1 - grow * (1 - v);
+      ax = g(area.a[0]) * w;
+      ay = g(area.a[1]) * h;
+      slope = (g(area.b[1]) * h - ay) / (g(area.b[0]) * w - ax);
     };
     const inArea = (x: number, y: number) => y >= lineY(x);
 
@@ -799,7 +804,7 @@ export function BouncingFlowers({ className }: { className?: string }) {
       window.removeEventListener("scroll", onScroll);
       ro.disconnect();
     };
-  }, [calm]);
+  }, [calm, grow]);
 
   return <canvas ref={canvasRef} aria-hidden className={`pointer-events-none ${className ?? ""}`} />;
 }

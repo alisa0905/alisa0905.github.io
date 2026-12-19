@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
         type: "text",
         body: [
           "A showroom website for a golf cart business in the UAE, in English, Arabic and Russian. The owner adds carts from his phone through a simple Russian-first admin page, and the site translates each listing into all three languages.",
-          "Built with Claude Code, with an accessibility button on every page and 156 automatic checks, all on free hosting.",
+          "Built with Claude Code, with an accessibility button on every page, all on free hosting.",
         ],
       },
       { type: "quote", ...GOOD_BUGGIES_QUOTE },

@@ -4,6 +4,7 @@ import { Reveal } from "./Reveal";
 import { StickyReveal } from "./StickyReveal";
 import { TalkArc } from "./TalkArc";
 import { FooterHill } from "./FooterHill";
+import { FooterNote } from "./FooterNote";
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/projects";
 
 /**
@@ -130,9 +131,9 @@ export function SiteFooter() {
                 {CONTACT_EMAIL}
               </a>
               <p
-                className="mt-[calc(var(--u)*1.2)]"
+                className="mx-auto mt-[calc(var(--u)*1.2)] max-w-[calc(var(--u)*36)] text-balance"
               >
-                Based in Dubai, UAE
+                <FooterNote />
               </p>
             </div>
 
@@ -165,7 +166,7 @@ export function SiteFooter() {
               <p
                 className="mt-2 text-lg sm:text-xl"
               >
-                Based in Dubai, UAE
+                <FooterNote />
               </p>
               <nav
                 aria-label="Footer"

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { JetBrains_Mono } from "next/font/google";
 import { Art } from "@/components/Art";
 import { BouncingFlowers } from "@/components/BouncingFlowers";
+import { Flower } from "@/components/Flower";
+import { Marquee } from "@/components/Marquee";
+import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ProximityHeadline } from "@/components/ProximityHeadline";
 import { Reveal } from "@/components/Reveal";
 import { ASSETS } from "@/lib/assets";
@@ -24,6 +27,14 @@ export const metadata: Metadata = {
   description: DEV.subline,
   openGraph: { title: "Alisa Bakhareva · Developer", description: DEV.subline },
 };
+
+/** Colours and tilts for the automation cards, like stickers on a laptop. */
+const STICKERS = [
+  { bg: "#7cb9e4", flower: "#3883de", tilt: -1.5 },
+  { bg: "#e173ae", flower: "#f3c11b", tilt: 1.2 },
+  { bg: "#f3c11b", flower: "#e77f23", tilt: 1 },
+  { bg: "#e77f23", flower: "#e173ae", tilt: -1.2 },
+];
 
 function Label({ children }: { children: React.ReactNode }) {
   return <p className={`${mono.className} text-xs uppercase tracking-[0.18em] text-cream/50`}>{children}</p>;
@@ -101,8 +112,9 @@ export default function DevPage() {
         data-hero-ink="light"
         threshold={0}
       >
-        <Art name="whoami" hideTitle hideFlowers className="-z-10" />
-        <BouncingFlowers className="absolute inset-0 h-full w-full" />
+        {/* The pink blob and flower area are 20% bigger than on the home page, to balance the longer headline */}
+        <Art name="whoami" hideTitle hideFlowers className="-z-10 origin-bottom-right scale-[1.2]" />
+        <BouncingFlowers className="absolute inset-0 h-full w-full" grow={1.2} />
 
         {/* Top bar */}
         <header className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-6 sm:px-8">
@@ -124,7 +136,7 @@ export default function DevPage() {
           <p className={`${mono.className} rv-text text-xs uppercase tracking-[0.18em] text-cream/60`}>Full-stack developer who designs</p>
           <ProximityHeadline
             lines={DEV.hero}
-            className="mt-5 font-display text-[clamp(2.5rem,10.5vw,6rem)] leading-[0.9] sm:text-[clamp(4.5rem,8.5vw,7.5rem)]"
+            className="mt-5 font-display text-[clamp(3.5rem,19vw,8rem)] leading-[0.86] tracking-[0.03em] sm:text-[clamp(5rem,15vw,9rem)] lg:text-[min(10vw,14svh)]"
           />
           <div className="rv-text pointer-events-auto mt-10 flex flex-wrap gap-3" style={{ "--d": 750 } as React.CSSProperties}>
             <a
@@ -145,8 +157,10 @@ export default function DevPage() {
         </div>
       </Reveal>
 
+      <Marquee items={DEV.marquee} bg="#f3c11b" ink="#111110" />
+
       {/* -------------------------------- About ------------------------------- */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-20 sm:px-8 lg:grid-cols-12">
+      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-24 pt-24 sm:px-8 lg:grid-cols-12 lg:pb-32 lg:pt-32">
         <div className="lg:col-span-4">
           <Label>About</Label>
         </div>
@@ -167,16 +181,44 @@ export default function DevPage() {
         </div>
       </section>
 
+      {/* ---------------------------- More of my work ---------------------------- */}
+      <section className="mx-auto max-w-6xl px-5 pb-28 pt-8 sm:px-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Label>More of my work</Label>
+            <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4rem)] leading-none">From my time at Jabrni</h2>
+          </div>
+          <Link href="/work" className="rounded-full border border-cream/25 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-cream">
+            All projects <Arrow />
+          </Link>
+        </div>
+        <ProjectShowcase slugs={DEV.more} />
+      </section>
+
       {/* -------------------------- Automations & skills -------------------------- */}
-      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+      <section className="mx-auto max-w-6xl px-5 pb-28 sm:px-8">
         <Label>Automations &amp; Claude skills</Label>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {DEV.automations.map((a) => (
-            <div key={a.title} className="rounded-2xl bg-cream/[0.06] p-6">
-              <h3 className="text-lg font-semibold">{a.title}</h3>
-              <p className="mt-2 leading-relaxed text-cream/70">{a.body}</p>
-            </div>
-          ))}
+        <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4rem)] leading-none">Little robots I keep around</h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {DEV.automations.map((a, i) => {
+            const c = STICKERS[i % STICKERS.length];
+            return (
+              <div
+                key={a.title}
+                className="group relative overflow-hidden rounded-[28px] p-7 text-night transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.02] sm:p-9"
+                style={{ background: c.bg, rotate: `${c.tilt}deg` }}
+              >
+                <Flower
+                  color={c.flower}
+                  filled
+                  className="pointer-events-none absolute -right-10 -top-10 w-36 transition-transform duration-700 group-hover:rotate-45"
+                />
+                <p className={`${mono.className} text-xs font-medium uppercase tracking-[0.16em] opacity-60`}>{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="relative mt-3 font-display text-4xl leading-none">{a.title}</h3>
+                <p className="relative mt-4 max-w-sm text-base leading-relaxed text-night/80">{a.body}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -211,7 +253,7 @@ export default function DevPage() {
       </section>
 
       {/* -------------------------------- Stack ------------------------------- */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-24 sm:px-8 lg:grid-cols-12">
+      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-40 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Label>Stack</Label>
         </div>
@@ -237,28 +279,6 @@ export default function DevPage() {
               </Link>
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* ----------------------------- How I work ----------------------------- */}
-      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
-        <Label>How I work</Label>
-        <ol className="mt-6 grid gap-4 md:grid-cols-3">
-          {DEV.how.map((h, i) => (
-            <li key={h.title} className="rounded-2xl border border-cream/10 p-6">
-              <p className={`${mono.className} text-sm text-sky`}>{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 text-lg font-semibold">{h.title}</h3>
-              <p className="mt-2 leading-relaxed text-cream/70">{h.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ------------------------------- Closing ------------------------------ */}
-      {/* Last dark section: its colour curves up into the green flower footer (FooterHill). */}
-      <section className="bg-night pb-32">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="max-w-3xl font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] text-sun">{DEV.closing}</h2>
         </div>
       </section>
     </div>
