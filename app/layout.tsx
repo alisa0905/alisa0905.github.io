@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { BrowserTint } from "@/components/BrowserTint";
 import { A11yButton } from "@/components/A11yButton";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteChrome } from "@/components/SiteChrome";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -78,11 +79,15 @@ export default function RootLayout({
         <SmoothScroll />
         <BrowserTint />
         <LightboxProvider>
-          <SiteHeader />
+          <SiteChrome>
+            <SiteHeader />
+          </SiteChrome>
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <SiteFooter />
+          <SiteChrome>
+            <SiteFooter />
+          </SiteChrome>
         </LightboxProvider>
         <Cursor />
         <A11yButton />
